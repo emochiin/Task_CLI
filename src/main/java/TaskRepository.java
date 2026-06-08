@@ -13,15 +13,21 @@ public class TaskRepository {
         try {
             if (!Files.exists(dateiPfad)) return new LinkedList<>();
             List<Task> taskList = new LinkedList<>();
+
             String inhalt = Files.readString(dateiPfad);
+            inhalt = inhalt.trim();
+
+            if (inhalt.equals("[]") || inhalt.isBlank()) return new LinkedList<>();
             int end = inhalt.indexOf("]");
             inhalt = inhalt.substring(1, end);
 
             String[] tasks = inhalt.split("},\\{");
 
-            for (String task : tasks) {
-                String taskJson = "{" + task + "}";
-                taskList.add(JsonParser.parseJSONStringToTask(taskJson));
+            for (String s : tasks) {
+                String task = s;
+                if (!task.startsWith("{")) task = "{" + task;
+                if (!task.endsWith("}")) task = task + "}";
+                taskList.add(JsonParser.parseJSONStringToTask(task));
             }
             return taskList;
         } catch (IOException e) {

@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.NoSuchElementException;
 
 public class Main {
@@ -8,8 +9,8 @@ public class Main {
         }
         try {
             switch (args[0]) {
-                case "add" -> TaskCli.add(args[1]);
-                case "update" -> TaskCli.update(Integer.parseInt(args[1]), args[2]);
+                case "add" -> TaskCli.add(String.join(" ", Arrays.copyOfRange(args, 1, args.length)));
+                case "update" -> TaskCli.update(Integer.parseInt(args[1]), String.join(" ", Arrays.copyOfRange(args, 2, args.length)));
                 case "delete" -> TaskCli.delete(Integer.parseInt(args[1]));
                 case "mark-in-progress" -> TaskCli.markInProgress(Integer.parseInt(args[1]));
                 case "mark-done" -> TaskCli.markDone(Integer.parseInt(args[1]));
